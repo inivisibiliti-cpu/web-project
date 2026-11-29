@@ -1,0 +1,464 @@
+/* ============================================================
+   Методический сайт учителя информатики
+   ПР №2: каскадные таблицы стилей CSS3
+   Дизайн-концепция: «тёплый и дружелюбный»
+   Цветовая схема: фиолетово-сиреневая (творческий шаг 9.2)
+   Шрифты: Rubik (заголовки) + PT Sans (текст) (шаг 9.1)
+   ============================================================ */
+
+/* Шаг 1. Сброс базовых отступов */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Настройка тела страницы */
+body {
+  font-family: 'PT Sans', 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  color: #3B3554; /* мягкий фиолетово-серый вместо чёрного */
+  background-color: #FAF6FE; /* тёплый лавандовый фон */
+  padding: 20px;
+}
+
+/* Шаг 2. Шапка сайта: градиент вместо сплошного цвета (шаг 9.2) */
+header {
+  background: linear-gradient(135deg, #6D28D9, #8B5CF6); /* фиолет → сирень */
+  color: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.25);
+  animation: fadeUp 0.6s ease both; /* плавное появление (шаг 9) */
+}
+
+header h1 {
+  font-family: 'Rubik', 'Segoe UI', sans-serif; /* заголовки отличаются от текста (шаг 9.1) */
+  font-size: 28px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+/* Навигация */
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #EDE9FE;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Псевдокласс :hover — срабатывает при наведении мыши */
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #FDE68A; /* тёплый янтарный акцент */
+}
+
+/* Шаг 3. Основной контент */
+main {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(109, 40, 217, 0.08);
+  margin-bottom: 25px;
+  animation: fadeUp 0.7s 0.15s ease both; /* появляется следом за шапкой */
+}
+
+/* Заголовки */
+h2 {
+  font-family: 'Rubik', 'Segoe UI', sans-serif;
+  color: #5B21B6;
+  border-bottom: 2px solid #A78BFA; /* сиреневое подчёркивание */
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  margin-top: 25px;
+}
+
+h3 {
+  font-family: 'Rubik', 'Segoe UI', sans-serif;
+  color: #7C3AED;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Абзацы и списки */
+p {
+  margin-bottom: 12px;
+}
+
+ul, ol {
+  margin-left: 25px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+/* Шаг 4. Таблица расписания */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden; /* скругляет углы таблицы целиком */
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.08);
+}
+
+th, td {
+  border: 1px solid #E7E2F3;
+  padding: 12px 15px;
+  text-align: left;
+}
+
+th {
+  background-color: #7C3AED; /* сиреневая шапка таблицы */
+  color: white;
+  font-family: 'Rubik', 'Segoe UI', sans-serif;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: #F5F1FD; /* чередование строк */
+}
+
+tr:hover {
+  background-color: #EDE7FB; /* подсветка строки при наведении */
+}
+
+/* Шаг 5. Изображения и видео: «подъём карточки» при наведении (шаг 9) */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.15);
+  margin: 15px 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+video {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.15);
+  margin: 15px 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Карточка чуть «приподнимается» под курсором */
+img:hover, video:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(109, 40, 217, 0.25);
+}
+
+/* Шаг 6. Форма обратной связи */
+form {
+  background-color: #F8F5FE;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #8B5CF6;
+  margin: 20px 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(109, 40, 217, 0.18);
+}
+
+label {
+  font-weight: bold;
+  color: #5B21B6;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px 0;
+  border: 1px solid #D8CFEC;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Псевдокласс :focus — поле, с которым сейчас работает пользователь */
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  border-color: #8B5CF6;
+  outline: none;
+  box-shadow: 0 0 6px rgba(139, 92, 246, 0.3);
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #7C3AED, #A78BFA); /* градиентная кнопка (шаг 9.2) */
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Rubik', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(135deg, #6D28D9, #8B5CF6);
+  animation: pulse 1.5s infinite; /* Магия анимации! (шаг 9.3) */
+}
+
+/* Шаг 7. Подвал */
+footer {
+  background-color: #4C1D95; /* глубокий фиолет, в тон шапке */
+  color: #DDD6FE;
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+/* Шаг 8. Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  header {
+    padding: 15px;
+  }
+  header h1 {
+    font-size: 22px;
+  }
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  main {
+    padding: 15px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  th, td {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}
+
+/* Шаг 9.3. Сценарий анимации: плавное увеличение и уменьшение */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+/* Шаг 9. Сценарий появления: блоки мягко «всплывают» снизу при загрузке */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   ПР №3: тёмная тема и тренажёр
+   ============================================================ */
+
+/* Шаг 3.2. Стили для тёмной темы (активируются через класс .dark-theme) */
+body.dark-theme {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
+
+body.dark-theme main {
+  background-color: #16213e;
+  color: #e0e0e0;
+}
+
+body.dark-theme h2 {
+  color: #e0e0e0;
+  border-bottom-color: #e94560;
+}
+
+body.dark-theme h3 {
+  color: #e94560;
+}
+
+body.dark-theme th {
+  background-color: #e94560;
+}
+
+/* Чиним читаемость таблицы в тёмной теме: в методичке тёмный стиль
+   задан только для чётных строк, и светлый текст «тонул» на белых
+   нечётных — затемняем всю таблицу целиком */
+body.dark-theme table {
+  background-color: #16213e;
+}
+
+body.dark-theme td {
+  color: #e0e0e0;
+  border-color: #2a3a5e;
+}
+
+body.dark-theme tr:nth-child(even) {
+  background-color: #0f3460;
+}
+
+body.dark-theme tr:hover {
+  background-color: #1a3a66;
+}
+
+body.dark-theme form {
+  background-color: #0f3460;
+  border-left-color: #e94560;
+}
+
+body.dark-theme label {
+  color: #e0e0e0;
+}
+
+body.dark-theme input,
+body.dark-theme textarea {
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+  border-color: #e94560;
+}
+
+/* Стили самой кнопки переключения */
+#themeToggle {
+  background-color: #e94560;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 15px;
+  transition: background-color 0.3s;
+}
+
+#themeToggle:hover {
+  background-color: #c73652;
+}
+
+/* Шаг 5.3. Стили для тренажёра */
+#trainer {
+  margin-top: 25px;
+}
+
+.trainer-buttons {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.trainer-buttons button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #3498db;
+  color: white;
+  transition: background-color 0.3s, opacity 0.3s;
+}
+
+.trainer-buttons button:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+/* Состояние неактивной кнопки */
+.trainer-buttons button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#btn-start {
+  background-color: #27ae60;
+}
+
+#btn-start:hover:not(:disabled) {
+  background-color: #219a52;
+}
+
+#btn-next {
+  background-color: #f39c12;
+}
+
+#btn-next:hover:not(:disabled) {
+  background-color: #d68910;
+}
+
+/* ============================================================
+   ПР №4: плашка успеха, счётчик мест и журнал учителя
+   ============================================================ */
+
+/* Шаг 2.3. Зелёная плашка «Спасибо! Ваша заявка принята» */
+.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+/* Шаг 4.2. Публичный счётчик свободных мест */
+.seats {
+  background-color: #F3EEFD;
+  border-left: 4px solid #8B5CF6;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+/* Карточка одной заявки в журнале учителя */
+.review {
+  background-color: #F8F5FE;
+  border-left: 4px solid #8B5CF6;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 0 10px 10px 0;
+}
+
+/* Тёмная тема для новых блоков */
+body.dark-theme .review {
+  background-color: #0f3460;
+  color: #e0e0e0;
+}
+
+body.dark-theme .seats {
+  background-color: #0f3460;
+  color: #e0e0e0;
+}
+
+body.dark-theme .success {
+  background-color: #1e4633;
+  color: #d4edda;
+  border-color: #2a5c45;
+}
